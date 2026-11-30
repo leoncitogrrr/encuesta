@@ -1,16 +1,56 @@
-# React + Vite
+# Encuesta de la clase · Laboratorio 1
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Interfaz de la Encuesta con React y Vite: registro, preguntas y administración. Componentes con props y `children`, etiquetas semánticas y ARIA. Todavía sin estado: los formularios se ven pero no guardan nada.
 
-Currently, two official plugins are available:
+**Autor:** Michael Tonato León · Programación Integrativa de Componentes Web · ESPE
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Cómo ejecutarlo
 
-## React Compiler
+Requiere Node 22 LTS.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+git clone https://github.com/leoncitogrrr/encuesta.git
+cd encuesta
+npm install
+npm run dev
+```
 
-## Expanding the Oxlint configuration
+Abrir http://localhost:5173/
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Estructura
+
+```
+src/
+├── main.jsx
+├── App.jsx                 ← compone las tres pantallas, cada una en un Panel
+├── index.css
+├── data/
+│   └── questions.js        ← las 3 preguntas de prueba
+└── components/
+    ├── Header.jsx
+    ├── Footer.jsx
+    ├── Panel.jsx           ← section + h2 + children
+    ├── RegisterForm.jsx
+    ├── QuestionCard.jsx    ← fieldset + legend + progreso + children
+    ├── ChoiceOption.jsx
+    ├── TextAnswer.jsx
+    └── AdminQuestionForm.jsx
+```
+
+## Componentes
+
+| Componente | Recibe | Qué muestra |
+|---|---|---|
+| Header · Footer | — | Título de la app y pie |
+| Panel | `id`, `title`, `children` | Una `<section>` con su `<h2>` |
+| RegisterForm | — | Nombre, correo y carrera con `label` + `htmlFor` |
+| QuestionCard | `question`, `number`, `total`, `children` | `<fieldset>` con `<legend>` y «Pregunta 1 de 3» |
+| ChoiceOption | `questionId`, `option` | Un radio con su texto |
+| TextAnswer | `questionId` | Un `<textarea>` con nombre accesible |
+| AdminQuestionForm | — | Texto, tipo, opciones, obligatoria y «Agregar pregunta» |
+
+## Declaración de uso de IA
+
+Usé **Claude** para ordenar los pasos del laboratorio y resolver los errores de la consola (el 404 del favicon y los avisos de extensiones del navegador).
+
+Lo que hice yo: creé el proyecto con Vite, escribí y guardé cada componente en su archivo, probé cada pantalla en el navegador, revisé en DevTools → Accessibility el Name de cada campo y de cada pregunta, y subí el proyecto a GitHub con un commit por avance.
