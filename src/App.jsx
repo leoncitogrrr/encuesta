@@ -6,6 +6,7 @@ import RegisterForm from "./components/RegisterForm.jsx";
 import QuestionCard from "./components/QuestionCard.jsx";
 import ChoiceOption from "./components/ChoiceOption.jsx";
 import TextAnswer from "./components/TextAnswer.jsx";
+import AdminQuestionForm from "./components/AdminQuestionForm.jsx";
 
 const App = () => (
   <>
@@ -34,7 +35,7 @@ const App = () => (
       </Panel>
 
       <Panel id="admin" title="Administración">
-        <p>Aquí va el formulario para agregar preguntas.</p>
+        <AdminQuestionForm />
       </Panel>
     </main>
     <Footer />
