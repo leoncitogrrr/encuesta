@@ -1,6 +1,6 @@
-    const ChoiceOption = ({ questionId, option }) => {
+    const ChoiceOption = ({ questionId, option, onAnswer }) => {
     const handleChange = () => {
-        console.log("Opción elegida:", questionId, option.value);
+        onAnswer(questionId, option.value);
     };
 
     return (
